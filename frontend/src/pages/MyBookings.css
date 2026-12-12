@@ -1,0 +1,47 @@
+.booking-card {
+  display: flex;
+  gap: 20px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.booking-car-img {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.no-image {
+  width: 220px;
+  height: 140px;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  border-radius: 6px;
+}
+
+.booking-info {
+  flex: 1;
+}
+
+.status.booked {
+  color: #1565c0;
+}
+
+.status.confirmed {
+  color: #2e7d32;
+}
+
+.status.completed {
+  color: #4527a0;
+}
+
+.status.refused {
+  color: #c62828;
+}

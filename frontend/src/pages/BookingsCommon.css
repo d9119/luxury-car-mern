@@ -1,0 +1,103 @@
+.page-container {
+  padding: 20px;
+}
+
+/* ===== TOP BAR (SAME AS CARS) ===== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #1e88e5, #42a5f5);
+  padding: 15px 20px;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.nav-left {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* ===== BOOKING CARD ===== */
+.booking-card {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.booking-img {
+  width: 260px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.no-image {
+  width: 260px;
+  height: 160px;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #666;
+}
+
+.booking-info p {
+  margin: 6px 0;
+}
+
+/* ===== STATUS BADGES ===== */
+.status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.booked {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.status.confirmed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status.completed {
+  background: #ede7f6;
+  color: #4527a0;
+}
+
+.status.refused {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .booking-card {
+    flex-direction: column;
+  }
+
+  .booking-img,
+  .no-image {
+    width: 100%;
+  }
+}

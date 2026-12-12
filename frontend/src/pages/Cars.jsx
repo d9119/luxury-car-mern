@@ -5,45 +5,47 @@ import "./Cars.css";
 
 function Cars() {
   const [cars, setCars] = useState([]);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [role, setRole] = useState(""); // user | admin
   const navigate = useNavigate();
 
   useEffect(() => {
     loadCars();
-    checkAdmin();
+    detectRole();
   }, []);
 
-  // Fetch all cars
+  /* ================= FETCH CARS ================= */
   const loadCars = async () => {
     try {
       const res = await API.get("/cars");
       setCars(res.data);
     } catch (err) {
-      console.error(err);
+      console.error("Failed to load cars");
     }
   };
 
-  // Check admin role from JWT
-  const checkAdmin = () => {
+  /* ================= DETECT ROLE ================= */
+  const detectRole = () => {
     const token = localStorage.getItem("token");
     if (!token) return;
 
-    const decoded = JSON.parse(atob(token.split(".")[1]));
-    if (decoded.role === "admin") {
-      setIsAdmin(true);
+    try {
+      const decoded = JSON.parse(atob(token.split(".")[1]));
+      setRole(decoded.role);
+    } catch (err) {
+      console.error("Invalid token");
     }
   };
 
-  // ✅ BOOK HANDLER (BLOCK ADMIN)
+  /* ================= BOOK HANDLER ================= */
   const handleBook = (carId) => {
-    if (isAdmin) {
+    if (role === "admin") {
       alert("Admin is not allowed to book cars");
       return;
     }
     navigate(`/book/${carId}`);
   };
 
-  // Delete car (admin only)
+  /* ================= DELETE CAR (ADMIN) ================= */
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this car?")) return;
 
@@ -56,7 +58,7 @@ function Cars() {
     }
   };
 
-  // Logout
+  /* ================= LOGOUT ================= */
   const handleLogout = () => {
     localStorage.removeItem("token");
     window.location.href = "/";
@@ -65,33 +67,48 @@ function Cars() {
   return (
     <div className="cars-page">
 
-      {/* ===== TOP NAV BAR ===== */}
+      {/* ========== TOP BAR ========== */}
       <div className="top-bar">
         <div className="nav-left">Cars</div>
 
         <div className="nav-actions">
-          {isAdmin && (
-            <Link to="/admin/add-car" className="add-car-link">
-              Add Car
+          {/* USER */}
+          {role === "user" && (
+            <Link to="/my-bookings" className="add-car-link">
+              My Bookings
             </Link>
           )}
+
+          {/* ADMIN */}
+          {role === "admin" && (
+            <>
+              <Link to="/admin/add-car" className="add-car-link">
+                Add Car
+              </Link>
+
+              <Link to="/admin/bookings" className="add-car-link">
+                View Bookings
+              </Link>
+            </>
+          )}
+
           <div className="nav-right" onClick={handleLogout}>
             Logout
           </div>
         </div>
       </div>
 
-      {/* ===== PAGE TITLE ===== */}
+      {/* ========== TITLE ========== */}
       <h2>Available Cars</h2>
 
       {cars.length === 0 && <p>No cars available</p>}
 
-      {/* ===== CARS GRID ===== */}
+      {/* ========== CARS GRID ========== */}
       <div className="cars-grid">
         {cars.map((car) => (
           <div key={car._id} className="car-card">
 
-            {/* Image */}
+            {/* IMAGE */}
             {car.image && (
               <img
                 src={`http://localhost:5000${car.image}`}
@@ -99,7 +116,7 @@ function Cars() {
               />
             )}
 
-            {/* Info */}
+            {/* INFO */}
             <div className="car-info">
               <h3>{car.brand} {car.model}</h3>
 
@@ -111,7 +128,7 @@ function Cars() {
                 Price: ₹{car.price}
               </p>
 
-              {/* Buttons */}
+              {/* BUTTONS */}
               <div className="car-buttons">
                 <button
                   className="book-btn"
@@ -120,7 +137,7 @@ function Cars() {
                   Book Now
                 </button>
 
-                {isAdmin && (
+                {role === "admin" && (
                   <button
                     className="delete-btn"
                     onClick={() => handleDelete(car._id)}
@@ -129,11 +146,12 @@ function Cars() {
                   </button>
                 )}
               </div>
-            </div>
 
+            </div>
           </div>
         ))}
       </div>
+
     </div>
   );
 }
