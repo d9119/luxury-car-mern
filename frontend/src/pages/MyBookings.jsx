@@ -43,7 +43,7 @@ function MyBookings() {
           {/* IMAGE */}
           {booking.carId?.image ? (
             <img
-              src={`http://localhost:5000${booking.carId.image}`}
+              src={`https://luxury-car-mern.onrender.com${booking.carId.image}`}
               alt="car"
               className="booking-img"
             />

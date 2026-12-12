@@ -111,7 +111,7 @@ function Cars() {
             {/* IMAGE */}
             {car.image && (
               <img
-                src={`http://localhost:5000${car.image}`}
+                src={`https://luxury-car-mern.onrender.com${car.image}`}
                 alt={`${car.brand} ${car.model}`}
               />
             )}

@@ -66,7 +66,7 @@ function BookCar() {
         <img
           src={
             car?.image
-              ? `http://localhost:5000${car.image}`
+              ? `https://luxury-car-mern.onrender.com${car.image}`
               : "https://images.unsplash.com/photo-1503376780353-7e6692767b70"
           }
           alt="Luxury Car"
